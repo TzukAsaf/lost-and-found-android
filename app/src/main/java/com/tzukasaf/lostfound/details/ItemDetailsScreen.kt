@@ -69,7 +69,7 @@ fun ItemDetailsScreen(item: Item, onBack: () -> Unit, onEditClick: () -> Unit) {
 }
 
 @Composable
-private fun Field(label: Int, value: String, direction: TextDirection = TextDirection.Content) {
+private fun Field(label: Int, value: String, direction: TextDirection = TextDirection.Unspecified) {
     Column {
         Text(
             stringResource(label),

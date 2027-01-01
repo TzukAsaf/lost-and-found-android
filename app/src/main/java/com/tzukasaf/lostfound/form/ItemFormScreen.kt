@@ -123,7 +123,7 @@ private fun FormField(
     onValueChange: (String) -> Unit,
     error: FieldError?,
     keyboard: KeyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
-    direction: TextDirection = TextDirection.Content,
+    direction: TextDirection = TextDirection.Unspecified,
 ) {
     val message = when (error) {
         FieldError.Empty -> stringResource(R.string.error_empty)

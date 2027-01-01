@@ -23,6 +23,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.tzukasaf.lostfound.R
@@ -53,7 +54,8 @@ fun ItemRow(item: Item, onClick: () -> Unit, onReturnedClick: () -> Unit, modifi
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing.s)) {
             Text(
                 item.title,
-                style = MaterialTheme.typography.titleMedium,
+                // An English title in Hebrew runs left to right, or its "..." covers the wrong end of the line.
+                style = MaterialTheme.typography.titleMedium.copy(textDirection = TextDirection.Content),
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )

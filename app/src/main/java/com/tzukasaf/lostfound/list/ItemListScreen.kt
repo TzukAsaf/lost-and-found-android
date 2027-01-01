@@ -55,7 +55,8 @@ fun ItemListScreen(
         floatingActionButton = {
             ExtendedFloatingActionButton(
                 onClick = onReportClick,
-                icon = { Icon(painterResource(R.drawable.ic_add), contentDescription = null) }, // the text says it
+                // Screen readers skip the text of this button and read the icon, so the icon carries the name.
+                icon = { Icon(painterResource(R.drawable.ic_add), stringResource(R.string.list_report)) },
                 text = { Text(stringResource(R.string.list_report)) },
                 containerColor = MaterialTheme.colorScheme.primary,
             )
