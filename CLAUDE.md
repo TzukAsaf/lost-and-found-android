@@ -26,6 +26,7 @@ A board of lost and found items with four screens. `SPEC.md` says what it does. 
 - `ItemModel.shared` is the only copy of the data. Only Activities touch it; composables get values and lambdas.
 - To change an item, find it by the id it had before the edit. The new id may be different.
 - The list in memory is lost when Android kills the app. A screen whose item is gone closes itself.
+- A second tap never opens a second copy of a screen and never saves twice.
 - `List` outside, never `MutableList`. Replace an item with `copy`, never change it in place.
 
 ## Code rules
@@ -43,9 +44,11 @@ A board of lost and found items with four screens. `SPEC.md` says what it does. 
   `Color(0x...)` appears only in `ui/theme/Color.kt`.
 - No gradients, added shadows, emoji, decorative icons or all-caps labels. Nothing on screen without a job.
 - Buttons say what they do: "Save changes", not "OK". Errors say how to fix the problem.
+- An error is also visible next to the button that caused it, not only at its field.
+- Every button has a name in the accessibility tree. Check it there, not in the code.
 - Every string is in `values/strings.xml`, with its Hebrew in `values-iw/strings.xml`.
 - Use `start` and `end`. Touch targets are at least 48 dp.
-- Check every change in light, dark, Hebrew, 200% font, 320 dp and a tablet.
+- Check every change in light, dark, Hebrew, 200% font, 320 dp and a tablet. Check a fix the same way.
 
 ## Never
 

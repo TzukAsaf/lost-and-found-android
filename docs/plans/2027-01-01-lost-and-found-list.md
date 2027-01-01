@@ -31,11 +31,11 @@ Package `com.tzukasaf.lostfound`.
 
 ## Tasks
 
-- [ ] **1. Project:** builds, with `CLAUDE.md`.
-- [ ] **2. Model, tests first:** add, find, toggle returned, update, update with a new id, delete, and the form checks
+- [x] **1. Project:** builds, with `CLAUDE.md`.
+- [x] **2. Model, tests first:** add, find, toggle returned, update, update with a new id, delete, and the form checks
       (empty field, taken id, own id is allowed).
-- [ ] **3. List (SPEC 1-4):** row, checkbox, empty state, add button.
-- [ ] **4. Form (SPEC 5, 6, 8-12):** New and Edit, errors, delete with a confirmation.
-- [ ] **5. Details (SPEC 7, 9, 10):** every field, Edit, and the result that comes back from it.
-- [ ] **6. Device checks:** all 7 acceptance checks, plus killing the process while Details is open.
-- [ ] **7. Review and submit:** code review, design review, `REVIEW_LOG.md`, `README.md`, recording, tag `a2`.
+- [x] **3. List (SPEC 1-4):** row, checkbox, empty state, add button.
+- [x] **4. Form (SPEC 5, 6, 8-12):** New and Edit, errors, delete with a confirmation.
+- [x] **5. Details (SPEC 7, 9, 10):** every field, Edit, and the result that comes back from it.
+- [x] **6. Device checks:** all 7 acceptance checks, plus killing the process while Details is open.
+- [x] **7. Review and submit:** code review, design review, `REVIEW_LOG.md`, `README.md`, recording, tag `a2`.
