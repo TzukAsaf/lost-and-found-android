@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The one static picture every item uses: a forgotten umbrella. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="160dp"
+    android:viewportWidth="160"
+    android:viewportHeight="160">
+    <path android:fillColor="#D5E5DA" android:pathData="M0,0 H160 V160 H0 Z" />
+    <path
+        android:pathData="M80,40 V118 a11,11 0 0,0 22,0"
+        android:strokeColor="#173F2F"
+        android:strokeLineCap="round"
+        android:strokeWidth="6" />
+    <path android:fillColor="#1F5C43" android:pathData="M28,84 A52,52 0 0,1 132,84 Q123,75 114,84 Q97,75 80,84 Q63,75 46,84 Q37,75 28,84 Z" />
+    <path android:fillColor="#F6CF5B" android:pathData="M80,32 Q48,50 46,84 Q63,75 80,84 Q97,75 114,84 Q112,50 80,32 Z" />
+    <path
+        android:pathData="M80,32 V24"
+        android:strokeColor="#173F2F"
+        android:strokeLineCap="round"
+        android:strokeWidth="6" />
+</vector>

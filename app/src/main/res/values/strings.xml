@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lost &amp; Found</string>
+    <string name="back">Back</string>
+    <string name="returned">Returned</string>
+
+    <string name="list_report">Report an item</string>
+    <string name="list_empty_title">Nothing here yet</string>
+    <string name="list_empty_text">Report something you lost or found, and it will be listed here.</string>
+    <string name="list_returned_description">%1$s, returned</string>
+
+    <string name="details_title">Item details</string>
+    <string name="details_edit">Edit item</string>
+    <string name="details_waiting">Not returned yet</string>
+
+    <string name="field_title">Title</string>
+    <string name="field_id">ID</string>
+    <string name="field_phone">Contact phone</string>
+    <string name="field_location">Where it was lost or found</string>
+    <string name="error_empty">Fill this in</string>
+    <string name="error_id_taken">Another item has this ID</string>
+    <string name="form_error">Nothing was saved. Check the fields marked in red.</string>
+
+    <string name="new_title">New item</string>
+    <string name="new_save">Report item</string>
+    <string name="edit_title">Edit item</string>
+    <string name="edit_save">Save changes</string>
+    <string name="edit_delete">Delete item</string>
+    <string name="delete_question">Delete this item?</string>
+    <string name="delete_text">“%1$s” will be removed from the list. This cannot be undone.</string>
+    <string name="delete_confirm">Delete</string>
+    <string name="delete_cancel">Keep it</string>
+</resources>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">אבידות ומציאות</string>
+    <string name="back">חזרה</string>
+    <string name="returned">הוחזר</string>
+
+    <string name="list_report">דיווח על פריט</string>
+    <string name="list_empty_title">עדיין אין כאן פריטים</string>
+    <string name="list_empty_text">אפשר לדווח על משהו שאבד או נמצא, והוא יופיע כאן.</string>
+    <string name="list_returned_description">%1$s, הוחזר</string>
+
+    <string name="details_title">פרטי הפריט</string>
+    <string name="details_edit">עריכת הפריט</string>
+    <string name="details_waiting">עדיין לא הוחזר</string>
+
+    <string name="field_title">שם הפריט</string>
+    <string name="field_id">מזהה</string>
+    <string name="field_phone">טלפון ליצירת קשר</string>
+    <string name="field_location">איפה אבד או נמצא</string>
+    <string name="error_empty">צריך למלא את השדה</string>
+    <string name="error_id_taken">המזהה כבר שייך לפריט אחר</string>
+    <string name="form_error">הפריט לא נשמר. צריך לתקן את השדות המסומנים באדום.</string>
+
+    <string name="new_title">פריט חדש</string>
+    <string name="new_save">דיווח על הפריט</string>
+    <string name="edit_title">עריכת פריט</string>
+    <string name="edit_save">שמירת השינויים</string>
+    <string name="edit_delete">מחיקת הפריט</string>
+    <string name="delete_question">למחוק את הפריט?</string>
+    <string name="delete_text">\"%1$s\" יוסר מהרשימה. אי אפשר לבטל את הפעולה.</string>
+    <string name="delete_confirm">מחיקה</string>
+    <string name="delete_cancel">להשאיר</string>
+</resources>
