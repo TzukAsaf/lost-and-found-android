@@ -2,7 +2,7 @@
 
 **Assignment:** 2, Lost & Found App, list
 **Repository:** https://github.com/TzukAsaf/lost-and-found-android
-**Authors:** TO COMPLETE: full names of both partners
+**Authors:** צוק אסף, רות בורשטיין
 
 ## Tool
 
