@@ -1,5 +1,7 @@
 package com.tzukasaf.lostfound.list
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -14,8 +16,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -38,6 +42,10 @@ import com.tzukasaf.lostfound.ui.theme.spacing
 @Composable
 fun ItemRow(item: Item, onClick: () -> Unit, onReturnedClick: () -> Unit, modifier: Modifier = Modifier) {
     val spacing = MaterialTheme.spacing
+    // An item that was returned steps back, so the ones still waiting stand out.
+    val colors = MaterialTheme.colorScheme
+    val titleColor by animateColorAsState(if (item.returned) colors.onSurfaceVariant else colors.onSurface)
+    val pictureAlpha by animateFloatAsState(if (item.returned) 0.5f else 1f)
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -49,12 +57,13 @@ fun ItemRow(item: Item, onClick: () -> Unit, onReturnedClick: () -> Unit, modifi
         Image(
             painterResource(R.drawable.item_picture),
             contentDescription = null, // the same picture for every item says nothing about this one
-            modifier = Modifier.size(64.dp).clip(MaterialTheme.shapes.medium),
+            modifier = Modifier.size(64.dp).clip(MaterialTheme.shapes.medium).alpha(pictureAlpha),
         )
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing.s)) {
             Text(
                 item.title,
                 // An English title in Hebrew runs left to right, or its "..." covers the wrong end of the line.
+                color = titleColor,
                 style = MaterialTheme.typography.titleMedium.copy(textDirection = TextDirection.Content),
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,

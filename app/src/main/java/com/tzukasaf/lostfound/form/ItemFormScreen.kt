@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
@@ -38,6 +39,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.unit.dp
 import com.tzukasaf.lostfound.R
 import com.tzukasaf.lostfound.model.FieldError
 import com.tzukasaf.lostfound.model.Item
@@ -108,7 +110,7 @@ fun ItemFormScreen(
                         showErrors = !valid
                         if (valid) onSave(Item(id.trim(), itemTitle.trim(), phone.trim(), location.trim(), returned))
                     },
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
                 ) { Text(saveLabel) }
                 if (onDelete != null) DeleteButton(original?.title.orEmpty(), onDelete)
             }
@@ -195,7 +197,16 @@ private fun DeleteButton(title: String, onDelete: () -> Unit) {
 @ThemePreviews
 @Composable
 private fun NewItemPreview() {
-    LostFoundTheme { ItemFormScreen(stringResource(R.string.new_title), stringResource(R.string.new_save), null, SampleItems.all, {}, {}) }
+    LostFoundTheme {
+        ItemFormScreen(
+            title = stringResource(R.string.new_title),
+            saveLabel = stringResource(R.string.new_save),
+            original = null,
+            items = SampleItems.all,
+            onBack = {},
+            onSave = {},
+        )
+    }
 }
 
 @ThemePreviews

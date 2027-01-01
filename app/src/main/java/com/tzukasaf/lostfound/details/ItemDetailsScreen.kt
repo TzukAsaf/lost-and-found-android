@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -14,6 +15,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -26,7 +28,7 @@ import androidx.compose.ui.unit.dp
 import com.tzukasaf.lostfound.R
 import com.tzukasaf.lostfound.model.Item
 import com.tzukasaf.lostfound.ui.components.BackTopBar
-import com.tzukasaf.lostfound.ui.components.IdTag
+import com.tzukasaf.lostfound.ui.components.SwingingIdTag
 import com.tzukasaf.lostfound.ui.preview.SampleItems
 import com.tzukasaf.lostfound.ui.preview.ThemePreviews
 import com.tzukasaf.lostfound.ui.theme.ContentMaxWidth
@@ -52,18 +54,31 @@ fun ItemDetailsScreen(item: Item, onBack: () -> Unit, onEditClick: () -> Unit) {
                 )
                 Column(verticalArrangement = Arrangement.spacedBy(spacing.m)) {
                     Text(item.title, style = MaterialTheme.typography.headlineMedium)
-                    IdTag(item.id)
+                    SwingingIdTag(item.id)
                 }
-                Field(R.string.field_location, item.location)
-                Field(R.string.field_phone, item.phone, TextDirection.Ltr) // a phone number is never mirrored
-                Text(
-                    stringResource(if (item.returned) R.string.returned else R.string.details_waiting),
-                    style = MaterialTheme.typography.titleMedium,
-                )
-                Button(onClick = onEditClick, modifier = Modifier.fillMaxWidth()) {
+                ItemFields(item)
+                Button(onClick = onEditClick, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
                     Text(stringResource(R.string.details_edit))
                 }
             }
+        }
+    }
+}
+
+/** Everything there is to know about the item, as one group. */
+@Composable
+private fun ItemFields(item: Item) {
+    Surface(color = MaterialTheme.colorScheme.surfaceContainer, shape = MaterialTheme.shapes.large) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(MaterialTheme.spacing.l),
+            verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.l),
+        ) {
+            Field(R.string.field_location, item.location)
+            Field(R.string.field_phone, item.phone, TextDirection.Ltr) // a phone number is never mirrored
+            Text(
+                stringResource(if (item.returned) R.string.returned else R.string.details_waiting),
+                style = MaterialTheme.typography.titleMedium,
+            )
         }
     }
 }

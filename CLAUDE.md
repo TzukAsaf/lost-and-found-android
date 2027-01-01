@@ -50,6 +50,14 @@ A board of lost and found items with four screens. `SPEC.md` says what it does. 
 - Use `start` and `end`. Touch targets are at least 48 dp.
 - Check every change in light, dark, Hebrew, 200% font, 320 dp and a tablet. Check a fix the same way.
 
+## Motion rules
+
+- Motion shows what changed. Nothing moves on its own or only for decoration.
+- UI feedback takes at most about 300 ms. Only a rare moment, like opening an item, may bounce.
+- What people do often moves less than what they do rarely.
+- An animation never plays again after a rotation: what already happened is in `rememberSaveable`.
+- Main buttons are at least 56 dp high.
+
 ## Never
 
 - XML layouts, Fragments, Material 2, Navigation, a ViewModel, Room or Firebase. They belong to A3 and A4.
